@@ -4,6 +4,7 @@ from .serializers import OrderSerializer, OrderStatusUpdateSerializer
 
 class CreateOrderView(generics.CreateAPIView):
     serializer_class = OrderSerializer
+    
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
